@@ -21,15 +21,6 @@ import { StepByStepModal } from './components/StepByStepModal';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { generateStepByStepProcedure } from './utils/stepSolver';
 import { StepProcedure } from './types';
-import { User } from 'firebase/auth';
-import {
-  initAuthListener,
-  testFirestoreConnection,
-  saveHistoryItemToCloud,
-  loadHistoryFromCloud,
-  clearAllHistoryFromCloud,
-  savePreferencesToCloud
-} from './lib/firebase';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<CalculatorTab>('scientific');
@@ -79,53 +70,6 @@ export default function App() {
     const proc = generateStepByStepProcedure(exprToSolve, unit);
     setCurrentProcedure(proc);
     setIsStepModalOpen(true);
-  };
-
-  // Firebase Auth and Cloud Sync state
-  const [currentUser, setCurrentUser] = useState<User | null>(null);
-  const [isSyncing, setIsSyncing] = useState<boolean>(false);
-
-  // Initialize Firebase and Cloud sync
-  useEffect(() => {
-    testFirestoreConnection();
-
-    const unsubscribe = initAuthListener(async user => {
-      setCurrentUser(user);
-      if (user) {
-        setIsSyncing(true);
-        try {
-          const cloudHistory = await loadHistoryFromCloud();
-          if (cloudHistory.length > 0) {
-            setHistory(prev => {
-              const existingIds = new Set(cloudHistory.map(item => item.id));
-              const uniqueLocal = prev.filter(item => !existingIds.has(item.id));
-              return [...cloudHistory, ...uniqueLocal].slice(0, 50);
-            });
-          }
-        } finally {
-          setIsSyncing(false);
-        }
-      }
-    });
-
-    return () => unsubscribe();
-  }, []);
-
-  const handleSyncNow = async () => {
-    if (!currentUser) return;
-    setIsSyncing(true);
-    try {
-      const cloudHistory = await loadHistoryFromCloud();
-      if (cloudHistory.length > 0) {
-        setHistory(prev => {
-          const existingIds = new Set(cloudHistory.map(item => item.id));
-          const uniqueLocal = prev.filter(item => !existingIds.has(item.id));
-          return [...cloudHistory, ...uniqueLocal].slice(0, 50);
-        });
-      }
-    } finally {
-      setIsSyncing(false);
-    }
   };
 
   // Sync history to localStorage
@@ -242,7 +186,6 @@ export default function App() {
       angleUnit,
     };
     setHistory(prev => [newItem, ...prev.slice(0, 49)]);
-    saveHistoryItemToCloud(newItem);
     setExpression('');
   };
 
@@ -321,14 +264,10 @@ export default function App() {
         onToggleSound={() => {
           const next = !soundEnabled;
           setSoundEnabled(next);
-          savePreferencesToCloud({ angleUnit, numberFormat, soundEnabled: next });
         }}
         onToggleHistory={() => setIsHistoryOpen(true)}
         historyCount={history.length}
         onOpenHelp={() => setIsHelpOpen(true)}
-        user={currentUser}
-        onSyncNow={handleSyncNow}
-        isSyncing={isSyncing}
       />
 
       {/* Main App Container */}
@@ -431,7 +370,6 @@ export default function App() {
           setIsHistoryOpen(false);
         }}
         onClearHistory={() => {
-          clearAllHistoryFromCloud(history);
           setHistory([]);
         }}
       />

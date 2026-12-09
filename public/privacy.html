@@ -164,7 +164,7 @@
 
     <main>
       <div class="highlight-box">
-        <strong>Resumen de Privacidad:</strong> Esta aplicación es una herramienta matemática educativa y profesional. <strong>Nunca</strong> leemos ni solicitamos permisos para acceder a tus correos de Gmail, Google Drive, contactos, fotos, cámara, ubicación ni contraseñas. El uso con cuenta de Google es 100% opcional.
+        <strong>Resumen de Privacidad:</strong> Esta aplicación es una herramienta matemática educativa y profesional. <strong>Nunca</strong> leemos ni solicitamos permisos para acceder a tus correos de Gmail, Google Drive, contactos, fotos, cámara, ubicación ni contraseñas. La aplicación no requiere cuenta ni inicio de sesión.
       </div>
 
       <h2>1. Responsable del Tratamiento de Datos</h2>
@@ -179,12 +179,11 @@
       <p>La aplicación solo trata los datos estrictamente necesarios para su funcionamiento:</p>
       <ul>
         <li>
-          <strong>Datos de Autenticación Básica (Google Sign-In opcional):</strong> Si decides iniciar sesión con tu cuenta de Google, únicamente recibimos tu identificador público básico (nombre, correo electrónico y foto de perfil) provisto por el SDK oficial de Google Identity / Firebase Authentication. 
-          <br /><em>Finalidad:</em> Asociar de manera segura y privada tu historial de cálculos matemáticos para que puedas consultarlo desde cualquier dispositivo.
+          <strong>Sin cuenta:</strong> La aplicación no pide inicio de sesión ni recopila nombre, correo electrónico ni foto de perfil.
         </li>
         <li>
           <strong>Historial de Cálculos y Preferencias de Usuario:</strong> Las operaciones matemáticas calculadas (expresión, resultado numérico, modo de ángulo DEG/RAD/GRAD) y preferencias de visualización (formato de número, vibración/sonido).
-          <br /><em>Finalidad:</em> Permitir al usuario consultar cálculos anteriores, reutilizar resultados y mantener sus preferencias guardadas.
+          <br /><em>Finalidad:</em> Permitir al usuario consultar cálculos anteriores, reutilizar resultados y mantener sus preferencias guardadas. Estos datos se almacenan únicamente en el navegador del usuario y no se envían a ningún servidor.
         </li>
       </ul>
 
@@ -199,31 +198,14 @@
         <li>❌ <strong>NO</strong> realizamos rastreo con fines publicitarios invasivos ni vendemos datos a empresas externas.</li>
       </ul>
 
-      <h2>4. Servicios de Terceros y Almacenamiento Seguro</h2>
-      <p>Para la persistencia en la nube y autenticación utilizamos la infraestructura de <strong>Google Firebase</strong> (Google Cloud Platform):</p>
-      <ul>
-        <li><strong>Firebase Authentication:</strong> Para la gestión de sesiones seguras.</li>
-        <li><strong>Google Cloud Firestore:</strong> Base de datos NoSQL cifrada en reposo y en tránsito (HTTPS/TLS) con reglas de seguridad que garantizan que únicamente el propietario de la cuenta (<code>request.auth.uid == userId</code>) pueda leer o escribir sus datos.</li>
-      </ul>
-      <p>
-        Puedes consultar la política de privacidad general de los servicios de Google en:
-        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">https://policies.google.com/privacy</a>.
-      </p>
+      <h2>4. Almacenamiento y Seguridad</h2>
+      <p>Los datos se guardan solo en el almacenamiento local (localStorage) de tu navegador. La aplicación no utiliza base de datos en la nube ni cuentas de usuario, por lo que nadie más puede acceder a tus cálculos.</p>
 
-      <h2>5. Política de Eliminación de Datos y Cuenta (Google Play Data Deletion)</h2>
-      <p>
-        En cumplimiento con la política obligatoria de Google Play sobre eliminación de cuentas y datos:
-      </p>
+      <h2>5. Eliminación de Datos</h2>
+      <p>En cualquier momento puedes:</p>
       <ul>
-        <li>
-          <strong>Eliminación directa dentro de la App:</strong> Puedes abrir el menú de cuenta / sincronización en la nube (icono de nube o tu foto de perfil) y presionar el botón <strong>"Borrar datos"</strong>. Esto ejecutará el borrado inmediato e irreversible de todas las fórmulas, historial y documentos almacenados en Firestore, además de desvincular la cuenta.
-        </li>
-        <li>
-          <strong>Eliminación manual por solicitud:</strong> Si no tienes acceso a la aplicación o deseas la eliminación total de tus registros, envía un correo a <strong>itzelvalentina260@gmail.com</strong> indicando tu correo de cuenta y procesaremos la baja y borrado completo en un plazo máximo de 48 horas.
-        </li>
-        <li>
-          <strong>Portabilidad de Datos (GDPR):</strong> Puedes descargar en cualquier momento una copia completa de tus cálculos en formato JSON desde el botón "Descargar mis datos (JSON)".
-        </li>
+        <li>Vaciar el historial desde el panel de historial de la aplicación.</li>
+        <li>Borrar los datos del sitio desde la configuración de tu navegador para eliminar todo lo guardado en tu dispositivo.</li>
       </ul>
 
       <h2>6. Privacidad de Menores (COPPA / GDPR-K)</h2>

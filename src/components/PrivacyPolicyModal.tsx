@@ -122,10 +122,10 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({
             </h3>
             <ul className="list-disc pl-5 space-y-1 text-slate-400">
               <li>
-                <strong className="text-slate-200">Identificador Básico (Opcional):</strong> Si decides iniciar sesión con Google, se recibe nombre, correo y avatar público vía Firebase Auth exclusivamente para asociar tu historial personal.
+                <strong className="text-slate-200">Sin cuenta:</strong> La aplicación no pide inicio de sesión ni recopila nombre, correo electrónico ni foto de perfil.
               </li>
               <li>
-                <strong className="text-slate-200">Historial y Preferencias:</strong> Operaciones matemáticas calculadas, fórmulas guardadas y modos de visualización (DEG/RAD, formato de números).
+                <strong className="text-slate-200">Historial y Preferencias:</strong> Operaciones matemáticas calculadas, fórmulas guardadas y modos de visualización (DEG/RAD, formato de números). Se guardan únicamente en el almacenamiento local de tu navegador y no se envían a ningún servidor.
               </li>
             </ul>
           </section>
@@ -145,29 +145,26 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({
 
           <section className="space-y-1.5">
             <h3 className="text-xs font-bold text-cyan-400 uppercase tracking-wider">
-              4. Infraestructura y Seguridad (Google Firebase)
+              4. Almacenamiento y Seguridad
             </h3>
             <p className="text-slate-400">
-              Los datos en la nube se alojan en <strong>Google Cloud Firestore</strong> bajo cifrado TLS/HTTPS en tránsito y en reposo. Las reglas de seguridad impiden que ningún otro usuario tenga acceso a tus cálculos matemáticos (<code className="text-cyan-400 font-mono text-[10px]">request.auth.uid == userId</code>).
+              Tus datos se guardan solo en el almacenamiento local de tu navegador (localStorage). No existe base de datos en la nube ni cuenta de usuario, por lo que nadie más puede acceder a tus cálculos.
             </p>
           </section>
 
           <section className="space-y-1.5">
             <h3 className="text-xs font-bold text-cyan-400 uppercase tracking-wider">
-              5. Eliminación de Datos y Cuenta (Google Play Data Deletion)
+              5. Eliminación de Datos
             </h3>
             <p className="text-slate-400">
               En cualquier momento puedes:
             </p>
             <ul className="list-disc pl-5 space-y-1 text-slate-400">
               <li>
-                Presionar <strong>"Borrar datos"</strong> dentro del menú de cuenta en la app para eliminar de manera inmediata e irreversible todos tus documentos de Firestore.
+                Vaciar el historial desde el panel de historial de la app.
               </li>
               <li>
-                Solicitar el borrado de tu cuenta enviando un correo a <strong className="text-slate-200">itzelvalentina260@gmail.com</strong> (procesado en un máximo de 48 horas).
-              </li>
-              <li>
-                Exportar una copia de tus cálculos en formato JSON con el botón <strong>"Descargar mis datos"</strong>.
+                Borrar los datos del sitio desde la configuración de tu navegador para eliminar todo lo guardado en tu dispositivo.
               </li>
             </ul>
           </section>
